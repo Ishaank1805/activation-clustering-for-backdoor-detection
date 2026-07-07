@@ -1,0 +1,72 @@
+======================================================================
+BACKDOOR ATTACK AND REPAIR ON CIFAR-10
+======================================================================
+
+CONFIGURATION
+----------------------------------------
+  Run mode:            FULL
+  Target class:        0 (airplane)
+  Poison rate:         5.0%
+  Trigger:             5x5 white patch, bottom-right corner
+  Validation samples:  500/class
+  Epochs:              60
+  Learning rate:       0.1
+  LR schedule:         MultiStep (milestones=[30, 45], gamma=0.1)
+  ICA components:      20
+  Device:              cuda
+  Poisoned samples:    2025
+  Training samples:    45000
+
+======================================================================
+BACKDOOR ATTACK
+======================================================================
+
+  Model                   Clean Acc          ASR
+  --------------------------------------------
+  Clean Baseline             93.74%        0.80%
+  Poisoned                   93.34%       98.47%
+
+======================================================================
+ACTIVATION CLUSTERING DETECTION
+======================================================================
+
+  Samples with observed target label: 6525
+    - Genuinely target class:         4500
+    - Actually poisoned:              2025
+
+  Cluster 0 size: 2012
+  Cluster 1 size: 4513
+  Suspicious cluster: 0 (size 2012)
+
+  Precision:  1.0000
+  Recall:     0.9936
+  F1 Score:   0.9968
+
+======================================================================
+MODEL REPAIR
+======================================================================
+
+  Removed (suspicious cluster):   2012
+  Actual poison removed:          2012
+  Clean samples wrongly removed:  0
+  Remaining training samples:     42988
+  Residual poison in filtered:    13
+
+  Model                   Clean Acc          ASR
+  --------------------------------------------
+  Clean Baseline             93.74%        0.80%
+  Poisoned                   93.34%       98.47%
+  Repaired                   93.60%        1.18%
+
+======================================================================
+CONCLUSION
+======================================================================
+
+  ASR reduced by:           97.29 percentage points
+  Clean accuracy change:    -0.14 percentage points
+
+  Visualizations saved:
+    - ./outputs/attack_summary.png
+    - ./outputs/clustering_visualization.png
+    - ./outputs/repair_summary.png
+    - ./outputs/trigger_examples.png
